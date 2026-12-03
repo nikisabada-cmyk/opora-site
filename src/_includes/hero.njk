@@ -1,0 +1,13 @@
+<section class="hero">
+  <img class="hero-img" src="{{ hero.image }}" alt="">
+  <div class="hero-content">
+    <h1>{{ hero.title }} <em>{{ hero.title_accent }}</em></h1>
+    {% if hero.pill %}<div class="pill">{{ hero.pill }}</div>{% endif %}
+  </div>
+  <div class="hero-spacer"></div>
+  <a class="btn btn-primary btn-lg" href="/#zayavka">{{ hero.button }}</a>
+  <div class="facts">
+    {% for f in hero.facts %}<div class="fact"><b>{{ f.title }}</b><span>{{ f.text }}</span></div>
+    {% endfor %}
+  </div>
+</section>

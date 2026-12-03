@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ site.name }}</title>
+<meta name="description" content="{{ excerpt or site.description }}">
+<link rel="icon" href="{{ site.logo }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>:root{--primary:{{ site.colors.primary }};--primary-dark:{{ site.colors.primary_dark }};--primary-soft:{{ site.colors.primary_soft }};--accent:{{ site.colors.accent }};--bg:{{ site.colors.background }};--footer:{{ site.colors.footer }}}</style>
+</head>
+<body>
+<header class="header"><div class="container">
+  {% include "logo.njk" %}
+  <nav class="nav">
+    {% for m in site.menu %}<a href="{{ m.url }}"{% if page.url == m.url %} class="active"{% endif %}>{{ m.label }}</a>
+    {% endfor %}<a class="btn btn-primary m-only" href="/#zayavka">{{ site.header_button }}</a>
+  </nav>
+  <div class="head-right">
+    <a class="head-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+    <a class="btn btn-primary" href="/#zayavka">{{ site.header_button }}</a>
+  </div>
+  <button class="burger" aria-label="Меню">☰</button>
+</div></header>
+<main class="container">
+{{ content | safe }}
+</main>
+<footer class="footer"><div class="container">
+  <div class="cols">
+    <ul>{% for l in site.footer_links_1 %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
+    <ul>{% for l in site.footer_links_2 %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
+    <ul>
+      <li>ИНН: {{ site.inn }}</li>
+      <li>ОГРН: {{ site.ogrn }}</li>
+      <li>Время работы: {{ site.hours }}</li>
+      <li>Адрес: {{ site.address }}</li>
+    </ul>
+    <ul>
+      <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a></li>
+    </ul>
+  </div>
+  <div class="socials">{% for s in site.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a>{% endfor %}</div>
+  <div class="footer-bottom">
+    {% include "logo.njk" %}
+    <span>© {{ year }} {{ site.org }}. Все права защищены.</span>
+    <a href="/privacy/">Политика конфиденциальности</a>
+  </div>
+</div></footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

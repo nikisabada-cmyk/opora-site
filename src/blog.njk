@@ -1,0 +1,19 @@
+---
+layout: base.njk
+permalink: /blog/
+eleventyComputed:
+  title: "{{ blogpage.title }}"
+---
+{% set crumbs = [{label: blogpage.title}] %}{% include "crumbs.njk" %}
+{% include "hero.njk" %}
+<section class="section inner">
+  <h2 class="h2">{{ blogpage.search_title }}</h2>
+  <label class="search"><input id="search" placeholder="{{ blogpage.search_placeholder }}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+</section>
+<section class="section inner">
+  <h2 class="h2">{{ blogpage.list_title }}</h2>
+  <div class="grid g4" id="all-posts" data-per-page="{{ blogpage.per_page }}">{% for post in collections.posts | reverse %}{% include "card.njk" %}{% endfor %}</div>
+  <div class="empty" id="empty" hidden>Ничего не найдено. Попробуйте другое слово.</div>
+  <div class="center"><button class="btn btn-primary btn-lg" id="more">{{ blogpage.more_button }}</button></div>
+</section>
+{% include "cta.njk" %}

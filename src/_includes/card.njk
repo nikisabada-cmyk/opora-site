@@ -1,0 +1,4 @@
+<a class="post-card" href="{{ post.url }}" data-text="{{ (post.data.title + ' ' + post.data.excerpt) | lower }}">
+  <div class="post-thumb pal{{ loop.index0 % 4 }}">{% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% else %}{{ post.data.icon or "📰" }}{% endif %}</div>
+  <div class="post-body"><div class="post-date">{{ post.date | ru }}</div><h3>{{ post.data.title }}</h3><span class="btn btn-soft">{{ blogpage.read_more }}</span></div>
+</a>

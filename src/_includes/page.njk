@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+{% set crumbs = [{label: title}] %}{% include "crumbs.njk" %}
+<div class="article-head"><h1>{{ title }}</h1></div>
+<article class="article">
+{{ content | safe }}
+</article>

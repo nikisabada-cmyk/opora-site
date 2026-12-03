@@ -1,0 +1,25 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ home.seo_title }}"
+---
+<div style="height:28px"></div>
+{% include "hero.njk" %}
+<section class="section inner" id="pomoshch">
+  <h2 class="h2">{{ home.services_title }}</h2>
+  <div class="grid g3">
+    {% for s in home.services %}<div class="card"><div class="ico">{{ s.icon }}</div><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="section inner">
+  <h2 class="h2">{{ home.posts_title }}</h2>
+  <div class="grid g4">{% for post in collections.posts | reverse %}{% if loop.index <= 4 %}{% include "card.njk" %}{% endif %}{% endfor %}</div>
+  <div class="center"><a class="btn btn-primary" href="/blog/">{{ home.posts_button }}</a></div>
+</section>
+{% include "cta.njk" %}
+<section class="section inner" id="faq">
+  <h2 class="h2">{{ home.faq_title }}</h2>
+  {% for q in home.faq %}<details><summary>{{ q.question }}</summary><p>{{ q.answer }}</p></details>
+  {% endfor %}
+</section>

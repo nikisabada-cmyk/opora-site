@@ -1,0 +1,14 @@
+---
+layout: base.njk
+permalink: /contacts/
+eleventyComputed:
+  title: "{{ contactspage.title }}"
+---
+{% set crumbs = [{label: contactspage.title}] %}{% include "crumbs.njk" %}
+<div class="article-head"><h1>{{ contactspage.title }}</h1></div>
+<section class="section inner"><div class="grid g3">
+  <div class="card"><div class="ico">📞</div><h3>Телефон</h3><p><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a><br>{{ contactspage.phone_note or site.hours }}</p></div>
+  <div class="card"><div class="ico">✉️</div><h3>Почта</h3><p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>{{ contactspage.email_note }}</p></div>
+  <div class="card"><div class="ico">📍</div><h3>Адрес</h3><p>{{ site.address }}<br>{{ contactspage.address_note }}</p></div>
+</div></section>
+{% include "cta.njk" %}

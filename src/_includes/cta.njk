@@ -1,0 +1,11 @@
+<section class="section" id="zayavka"><div class="cta">
+  <div>
+    <h2>{{ cta.title }}</h2>
+    {% if cta.pill %}<div class="dark-pill">{{ cta.pill }}</div>{% endif %}
+  </div>
+  <form class="form"{% if cta.form_action %} action="{{ cta.form_action }}" method="POST"{% else %} data-demo{% endif %} data-thanks="{{ cta.thanks }}">
+    <input name="phone" type="tel" placeholder="{{ cta.placeholder }}" required>
+    <button class="btn" type="submit">{{ cta.button }}</button>
+    <label><input type="checkbox" required style="width:auto;margin-top:2px"> <span>{{ cta.consent }} (<a href="/privacy/">читать</a>)</span></label>
+  </form>
+</div></section>

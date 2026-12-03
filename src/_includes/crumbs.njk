@@ -1,0 +1,1 @@
+<div class="crumbs"><a href="/">На главную</a>{% for c in crumbs %}<span>/</span>{% if c.url %}<a href="{{ c.url }}">{{ c.label }}</a>{% else %}<b>{{ c.label }}</b>{% endif %}{% endfor %}</div>

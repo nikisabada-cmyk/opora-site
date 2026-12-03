@@ -1,0 +1,172 @@
+# Настройки админки Pages CMS (https://app.pagescms.org)
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: posts
+    label: "Статьи"
+    type: collection
+    path: src/blog
+    # Имя файла = адрес статьи на сайте. При создании впишите его латиницей, например: lgoty-dlya-semey
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date]
+      primary: title
+    fields:
+      - { name: title, label: "Заголовок", type: string, required: true }
+      - { name: date, label: "Дата", type: date, required: true }
+      - { name: excerpt, label: "Краткое описание (для поиска и Яндекса)", type: text }
+      - { name: image, label: "Фото для карточки и статьи", type: image }
+      - { name: icon, label: "Значок, если нет фото (эмодзи)", type: string }
+      - { name: body, label: "Текст статьи", type: rich-text }
+
+  - name: hero
+    label: "Первый экран"
+    type: file
+    path: src/_data/hero.json
+    fields:
+      - { name: title, label: "Заголовок (чёрная часть)", type: string }
+      - { name: title_accent, label: "Заголовок (синяя часть)", type: string }
+      - { name: pill, label: "Белая плашка", type: string }
+      - { name: button, label: "Текст кнопки", type: string }
+      - { name: image, label: "Картинка справа", type: image }
+      - name: facts
+        label: "Карточки внизу"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Заголовок", type: string }
+          - { name: text, label: "Текст", type: text }
+
+  - name: home
+    label: "Главная страница"
+    type: file
+    path: src/_data/home.json
+    fields:
+      - { name: seo_title, label: "Заголовок вкладки браузера", type: string }
+      - { name: services_title, label: "Заголовок блока «Чем помогаем»", type: string }
+      - name: services
+        label: "Карточки «Чем помогаем»"
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: "Значок (эмодзи)", type: string }
+          - { name: title, label: "Заголовок", type: string }
+          - { name: text, label: "Текст", type: text }
+      - { name: posts_title, label: "Заголовок блока статей", type: string }
+      - { name: posts_button, label: "Кнопка «Все статьи»", type: string }
+      - { name: faq_title, label: "Заголовок блока вопросов", type: string }
+      - name: faq
+        label: "Вопросы и ответы"
+        type: object
+        list: true
+        fields:
+          - { name: question, label: "Вопрос", type: string }
+          - { name: answer, label: "Ответ", type: text }
+
+  - name: cta
+    label: "Блок заявки"
+    type: file
+    path: src/_data/cta.json
+    fields:
+      - { name: title, label: "Заголовок", type: string }
+      - { name: pill, label: "Тёмная плашка", type: string }
+      - { name: placeholder, label: "Подсказка в поле телефона", type: string }
+      - { name: button, label: "Текст кнопки", type: string }
+      - { name: consent, label: "Текст согласия", type: text }
+      - { name: thanks, label: "Сообщение после отправки", type: text }
+      - { name: form_action, label: "Адрес отправки формы (заполним при подключении)", type: string }
+
+  - name: blogpage
+    label: "Страница статей"
+    type: file
+    path: src/_data/blogpage.json
+    fields:
+      - { name: title, label: "Название раздела", type: string }
+      - { name: search_title, label: "Заголовок поиска", type: string }
+      - { name: search_placeholder, label: "Подсказка в поиске", type: string }
+      - { name: list_title, label: "Заголовок списка", type: string }
+      - { name: more_button, label: "Кнопка «Показать ещё»", type: string }
+      - { name: per_page, label: "Сколько статей показывать сразу", type: number }
+      - { name: read_more, label: "Кнопка на карточке", type: string }
+      - { name: article_cta, label: "Призыв в конце статьи", type: text }
+      - { name: article_note, label: "Примечание в конце статьи", type: text }
+
+  - name: contactspage
+    label: "Страница контактов"
+    type: file
+    path: src/_data/contactspage.json
+    fields:
+      - { name: title, label: "Заголовок", type: string }
+      - { name: phone_note, label: "Подпись под телефоном (пусто — часы работы)", type: string }
+      - { name: email_note, label: "Подпись под почтой", type: string }
+      - { name: address_note, label: "Подпись под адресом", type: string }
+
+  - name: privacy
+    label: "Политика конфиденциальности"
+    type: file
+    path: src/privacy.md
+    fields:
+      - { name: title, label: "Заголовок", type: string }
+      - { name: layout, label: "Шаблон (не менять)", type: string, hidden: true }
+      - { name: permalink, label: "Адрес (не менять)", type: string, hidden: true }
+      - { name: body, label: "Текст", type: rich-text }
+
+  - name: site
+    label: "Настройки сайта"
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: "Название сайта", type: string }
+      - { name: tagline, label: "Подпись под логотипом", type: string }
+      - { name: logo, label: "Логотип", type: image }
+      - { name: description, label: "Описание сайта (для поисковиков)", type: text }
+      - { name: phone, label: "Телефон", type: string }
+      - { name: email, label: "Почта", type: string }
+      - { name: address, label: "Адрес", type: string }
+      - { name: hours, label: "Время работы", type: string }
+      - { name: org, label: "Название организации", type: string }
+      - { name: inn, label: "ИНН", type: string }
+      - { name: ogrn, label: "ОГРН", type: string }
+      - { name: header_button, label: "Кнопка в шапке", type: string }
+      - name: menu
+        label: "Меню в шапке"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Текст", type: string }
+          - { name: url, label: "Ссылка", type: string }
+      - name: footer_links_1
+        label: "Подвал: первая колонка ссылок"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Текст", type: string }
+          - { name: url, label: "Ссылка", type: string }
+      - name: footer_links_2
+        label: "Подвал: вторая колонка ссылок"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Текст", type: string }
+          - { name: url, label: "Ссылка", type: string }
+      - name: socials
+        label: "Соцсети"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Название", type: string }
+          - { name: url, label: "Ссылка", type: string }
+      - name: colors
+        label: "Цвета сайта (формат #2557b8)"
+        type: object
+        fields:
+          - { name: primary, label: "Основной (кнопки)", type: string }
+          - { name: primary_dark, label: "Основной при наведении", type: string }
+          - { name: primary_soft, label: "Светлый фон блоков", type: string }
+          - { name: accent, label: "Галочки", type: string }
+          - { name: background, label: "Фон страницы", type: string }
+          - { name: footer, label: "Подвал", type: string }

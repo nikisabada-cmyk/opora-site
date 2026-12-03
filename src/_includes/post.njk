@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+{% set crumbs = [{label: blogpage.title, url: "/blog/"}, {label: title}] %}{% include "crumbs.njk" %}
+<div class="article-head">
+  <h1>{{ title }}</h1><div class="post-date">{{ page.date | ru }}</div>
+</div>
+{% if image %}<img class="article-cover" src="{{ image }}" alt="">{% endif %}
+<article class="article">
+{{ content | safe }}
+<blockquote>{{ blogpage.article_cta }}</blockquote>
+<p class="note">{{ blogpage.article_note }}</p>
+</article>
+{% include "cta.njk" %}
