@@ -170,3 +170,8 @@ content:
           - { name: accent, label: "Галочки", type: string }
           - { name: background, label: "Фон страницы", type: string }
           - { name: footer, label: "Подвал", type: string }
+
+  - name: styles
+    label: "Дизайн (CSS, для продвинутых)"
+    type: file
+    path: src/assets/style.css
