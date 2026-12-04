@@ -54,7 +54,7 @@ a{color:var(--primary)}
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
 .hero-content{position:relative;z-index:1;max-width:50%}
 .hero h1{font-size:clamp(38px,4.6vw,66px);line-height:1.02;letter-spacing:-.03em;margin:0 0 30px;font-weight:800}
-.hero h1 em{font-style:normal;color:var(--primary)}
+.hero h1 em{font-style:normal;color:var(--primary);display:block}
 .pill{display:inline-block;background:#fff;border-radius:60px;padding:18px 40px;font-size:clamp(20px,2.4vw,34px);font-weight:800;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(37,87,184,.08)}
 .hero .btn{margin-top:auto;align-self:flex-start;position:relative;z-index:1}
 .hero-spacer{flex:1;min-height:60px}
