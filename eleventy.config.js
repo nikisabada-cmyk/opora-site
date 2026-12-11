@@ -13,6 +13,7 @@ export default function (eleventyConfig) {
   });
   // «+7 (900) 000-00-00» → «+79000000000» для ссылки tel:
   eleventyConfig.addFilter("tel", (p) => String(p || "").replace(/[^\d+]/g, ""));
+  eleventyConfig.addGlobalData("build", String(Date.now()));
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   return {
