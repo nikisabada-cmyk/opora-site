@@ -31,7 +31,7 @@ content:
       - { name: title, label: "Заголовок", type: string }
       - { name: subtitle, label: "Подзаголовок под заголовком (можно оставить пустым)", type: string }
       - { name: button, label: "Текст большой кнопки", type: string }
-      - { name: image, label: "Фото справа", type: image }
+      - { name: image, label: "Фон первого экрана (картинка целиком, 2000×988)", type: image }
       - name: facts
         label: "Карточки внизу"
         type: object

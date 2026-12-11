@@ -4,20 +4,7 @@
 '<svg viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 6 .8-4.3 4.2 1 5.9L12 16.7 6.7 19.5l1-5.9-4.3-4.2 6-.8L12 3.2z" fill="#e2cc94"/></svg>',
 '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.2 8.2-7.5 9.5C7.7 20.2 4.5 16.6 4.5 12V6L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ] -%}
-<section class="hero-bleed">
-  <div class="hero-sky" aria-hidden="true"></div>
-  <div class="hero-media" aria-hidden="true"><img class="hero-img" src="{{ hero.image }}" alt=""></div>
-  <svg class="hero-flag" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="hf-w" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="hf-b" x1="0" x2="1"><stop offset="0" stop-color="#2a5bb0" stop-opacity=".95"/><stop offset="1" stop-color="#2a5bb0" stop-opacity="0"/></linearGradient>
-      <linearGradient id="hf-r" x1="0" x2="1"><stop offset="0" stop-color="#c8302a" stop-opacity=".95"/><stop offset="1" stop-color="#c8302a" stop-opacity="0"/></linearGradient>
-    </defs>
-    <path d="M0,70 C120,20 260,40 520,-10 L520,20 C280,70 130,60 0,130 Z" fill="url(#hf-w)"/>
-    <path d="M0,130 C130,60 280,70 520,20 L520,52 C300,100 150,110 0,195 Z" fill="url(#hf-b)"/>
-    <path d="M0,195 C150,110 300,100 520,52 L520,82 C320,130 170,160 0,265 Z" fill="url(#hf-r)"/>
-  </svg>
-  <svg class="hero-star" viewBox="0 0 220 220" aria-hidden="true"><path d="M110 14L136 82L208 85L151 129L171 198L110 158L49 198L69 129L12 85L84 82Z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="14"/></svg>
+<section class="hero-bleed" style="--hero-bg:url('{{ hero.image }}')">
   <div class="container hero-inner">
     <div class="hero-content">
       <h1>{{ hero.title }}</h1>
@@ -28,6 +15,7 @@
       </a>
     </div>
   </div>
+  <div class="hero-pic" aria-hidden="true"></div>
   <div class="container hero-facts">
     <div class="facts">
       {% for f in hero.facts %}<div class="fact"><div class="fact-ico" aria-hidden="true">{{ icons[loop.index0 % 4] | safe }}</div><div class="fact-body"><b>{{ f.title }}</b><span>{{ f.text }}</span></div></div>
