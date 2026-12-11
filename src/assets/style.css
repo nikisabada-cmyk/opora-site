@@ -60,10 +60,10 @@ a{color:var(--primary)}
 .crumbs span{margin:0 10px}
 
 /* ===== Первый экран: фон — одна картинка (небо, флаг, звезда, автомобиль) =====
-   Размеры в vw повторяют макет 2000×988: 1vw = 20px макета. */
-.hero-bleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:2000/988;overflow:hidden;background:#cfc8b0 var(--hero-bg) center top/100% 100% no-repeat}
+   Размеры в vw повторяют картинку 2000×1080: 1vw = 20px макета. */
+.hero-bleed{position:relative;width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:2000/1080;overflow:hidden;background:#cfc8b0 var(--hero-bg) center top/100% 100% no-repeat}
 .hero-pic{display:none}
-.hero-inner{position:absolute;left:10.3vw;top:8.6vw;max-width:none;width:auto;padding:0;margin:0;z-index:2}
+.hero-inner{position:absolute;left:10.3vw;top:12.2vw;max-width:none;width:auto;padding:0;margin:0;z-index:2}
 .hero-content{max-width:none;width:42vw}
 .hero-bleed h1{font-size:4.62vw;line-height:1.08;letter-spacing:-.035em;margin:0;font-weight:800;color:#1c201b}
 .hero-sub{font-size:1.4vw;font-weight:600;color:#2b3029;margin:.6vw 0 0;max-width:36vw}
@@ -72,11 +72,11 @@ a{color:var(--primary)}
 .hero-cta > span:first-of-type{flex:1}
 .hero-cta .chev{font-size:1.45em;font-weight:400;line-height:1}
 .hero-cta-ico{width:4.3vw;height:4.3vw;flex-shrink:0}
-.hero-facts{position:absolute;left:5.65vw;right:5.9vw;top:36.55vw;width:auto;max-width:none;padding:0;z-index:2}
+.hero-facts{position:absolute;left:5.65vw;right:5.9vw;top:44.6vw;width:auto;max-width:none;padding:0;z-index:2}
 
 /* ===== 4 карточки внизу первого экрана ===== */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
-.fact{background:#f6f2e8;border-radius:.9vw;height:9.75vw;box-sizing:border-box;padding:1.3vw 1.2vw 1.2vw 1.25vw;position:relative;display:flex;align-items:flex-start;gap:1vw;box-shadow:0 .7vw 1.6vw rgba(24,29,22,.22)}
+.fact{background:#f6f2e8;border-radius:.9vw;height:9.25vw;box-sizing:border-box;padding:1.3vw 1.2vw 1.2vw 1.25vw;position:relative;display:flex;align-items:flex-start;gap:1vw;box-shadow:0 .7vw 1.6vw rgba(24,29,22,.22)}
 .fact-ico{width:4.5vw;height:4.5vw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#56643a,#323d1f);color:#f2ecd9;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 .15vw rgba(226,204,148,.35)}
 .fact-ico svg{width:2.2vw;height:2.2vw}
 .fact-body{display:flex;flex-direction:column;gap:.45vw;padding-right:.9vw;padding-top:.55vw}
