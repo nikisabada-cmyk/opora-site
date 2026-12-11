@@ -28,4 +28,35 @@
       f.innerHTML = '<p style="font-size:22px;font-weight:700">' + f.getAttribute("data-thanks") + '</p>';
     });
   });
+
+  // Всплывающая форма консультации
+  var modal = document.getElementById("consult-modal");
+  if (modal){
+    var openModal = function(e){
+      if (e) e.preventDefault();
+      if (n) n.classList.remove("open");
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      var tel = modal.querySelector('input[type="tel"]');
+      if (tel) setTimeout(function(){ tel.focus(); }, 50);
+    };
+    var closeModal = function(){
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll("[data-open-modal]").forEach(function(el){
+      el.addEventListener("click", openModal);
+    });
+    modal.querySelectorAll("[data-close-modal]").forEach(function(el){
+      el.addEventListener("click", closeModal);
+    });
+    modal.addEventListener("click", function(e){
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
 })();

@@ -1,0 +1,14 @@
+<div class="modal-backdrop" id="consult-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+  <div class="modal-dialog">
+    <button class="modal-close" type="button" data-close-modal aria-label="Закрыть">✕</button>
+    <h2 class="modal-title" id="consult-modal-title">{{ cta.modal_title }}</h2>
+    <form class="modal-form"{% if cta.form_action %} action="{{ cta.form_action }}" method="POST"{% else %} data-demo{% endif %} data-thanks="{{ cta.thanks }}">
+      <div class="phone-field">
+        <span class="phone-prefix"><svg class="ru-flag" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.33" fill="#0039a6"/><rect y="10.66" width="24" height="5.34" fill="#d52b1e"/></svg><span>+7</span></span>
+        <input name="phone" type="tel" placeholder="{{ cta.modal_placeholder }}" required>
+      </div>
+      <button class="btn btn-primary modal-submit" type="submit">{{ cta.modal_button }}</button>
+      <label class="modal-consent"><input type="checkbox" required><span>{{ cta.consent }} (<a href="/privacy/">читать</a>)</span></label>
+    </form>
+  </div>
+</div>

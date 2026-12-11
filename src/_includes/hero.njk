@@ -1,13 +1,37 @@
-<section class="hero">
-  <img class="hero-img" src="{{ hero.image }}" alt="">
-  <div class="hero-content">
-    <h1>{{ hero.title }} <em>{{ hero.title_accent }}</em></h1>
-    {% if hero.pill %}<div class="pill">{{ hero.pill }}</div>{% endif %}
+{%- set icons = [
+'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5v3.8c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6V6.5M5 10.3v3.8c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6v-3.8M5 14.1v3.4c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6v-3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 17.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 6 .8-4.3 4.2 1 5.9L12 16.7 6.7 19.5l1-5.9-4.3-4.2 6-.8L12 3.2z" fill="#e2cc94"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.2 8.2-7.5 9.5C7.7 20.2 4.5 16.6 4.5 12V6L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+] -%}
+<section class="hero-bleed">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="hero-media" aria-hidden="true"><img class="hero-img" src="{{ hero.image }}" alt=""></div>
+  <svg class="hero-flag" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hf-w" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hf-b" x1="0" x2="1"><stop offset="0" stop-color="#2a5bb0" stop-opacity=".95"/><stop offset="1" stop-color="#2a5bb0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hf-r" x1="0" x2="1"><stop offset="0" stop-color="#c8302a" stop-opacity=".95"/><stop offset="1" stop-color="#c8302a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0,70 C120,20 260,40 520,-10 L520,20 C280,70 130,60 0,130 Z" fill="url(#hf-w)"/>
+    <path d="M0,130 C130,60 280,70 520,20 L520,52 C300,100 150,110 0,195 Z" fill="url(#hf-b)"/>
+    <path d="M0,195 C150,110 300,100 520,52 L520,82 C320,130 170,160 0,265 Z" fill="url(#hf-r)"/>
+  </svg>
+  <svg class="hero-star" viewBox="0 0 220 220" aria-hidden="true"><path d="M110 14L136 82L208 85L151 129L171 198L110 158L49 198L69 129L12 85L84 82Z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="14"/></svg>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1>{{ hero.title }}</h1>
+      {% if hero.subtitle %}<p class="hero-sub">{{ hero.subtitle }}</p>{% endif %}
+      <a class="hero-cta" href="/#zayavka" data-open-modal>
+        <svg class="hero-cta-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C13 6 5 13 5 21.5c0 4.6 2.4 8.7 6.2 11.5L9 41l9-4.6c1.9.5 3.9.7 6 .7 11 0 19-7 19-15.6S35 6 24 6z" fill="#e2cc94"/><path d="M15 18h18M15 25h12" stroke="#3d4a26" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <span>{{ hero.button }}</span><span class="chev">›</span>
+      </a>
+    </div>
   </div>
-  <div class="hero-spacer"></div>
-  <a class="btn btn-primary btn-lg" href="/#zayavka">{{ hero.button }}</a>
-  <div class="facts">
-    {% for f in hero.facts %}<div class="fact"><b>{{ f.title }}</b><span>{{ f.text }}</span></div>
-    {% endfor %}
+  <div class="container hero-facts">
+    <div class="facts">
+      {% for f in hero.facts %}<div class="fact"><div class="fact-ico" aria-hidden="true">{{ icons[loop.index0 % 4] | safe }}</div><div class="fact-body"><b>{{ f.title }}</b><span>{{ f.text }}</span></div></div>
+      {% endfor %}
+    </div>
   </div>
 </section>

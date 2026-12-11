@@ -14,13 +14,15 @@
 <body>
 <header class="header"><div class="container">
   {% include "logo.njk" %}
+  <span class="head-sep" aria-hidden="true"></span>
   <nav class="nav">
     {% for m in site.menu %}<a href="{{ m.url }}"{% if page.url == m.url %} class="active"{% endif %}>{{ m.label }}</a>
-    {% endfor %}<a class="btn btn-primary m-only" href="/#zayavka">{{ site.header_button }}</a>
+    {% endfor %}<a class="btn btn-gold m-only" href="/#zayavka" data-open-modal>{{ site.header_button }} <span class="chev">›</span></a>
   </nav>
+  <span class="head-sep" aria-hidden="true"></span>
   <div class="head-right">
-    <a class="head-phone" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
-    <a class="btn btn-primary" href="/#zayavka">{{ site.header_button }}</a>
+    <a class="head-phone" href="tel:{{ site.phone | tel }}"><svg class="phone-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.1.36 2.3.56 3.6.56a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.56 3.57a1 1 0 01-.24 1.02l-2.22 2.21z"/></svg>{{ site.phone }}</a>
+    <a class="btn btn-gold" href="/#zayavka" data-open-modal>{{ site.header_button }} <span class="chev">›</span></a>
   </div>
   <button class="burger" aria-label="Меню">☰</button>
 </div></header>
@@ -49,6 +51,7 @@
     <a href="/privacy/">Политика конфиденциальности</a>
   </div>
 </div></footer>
+{% include "modal.njk" %}
 <script src="/assets/main.js"></script>
 </body>
 </html>

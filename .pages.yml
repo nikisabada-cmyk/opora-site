@@ -28,11 +28,10 @@ content:
     type: file
     path: src/_data/hero.json
     fields:
-      - { name: title, label: "Заголовок (чёрная часть)", type: string }
-      - { name: title_accent, label: "Заголовок (синяя часть)", type: string }
-      - { name: pill, label: "Белая плашка", type: string }
-      - { name: button, label: "Текст кнопки", type: string }
-      - { name: image, label: "Картинка справа", type: image }
+      - { name: title, label: "Заголовок", type: string }
+      - { name: subtitle, label: "Подзаголовок под заголовком (можно оставить пустым)", type: string }
+      - { name: button, label: "Текст большой кнопки", type: string }
+      - { name: image, label: "Фото справа", type: image }
       - name: facts
         label: "Карточки внизу"
         type: object
@@ -79,6 +78,9 @@ content:
       - { name: consent, label: "Текст согласия", type: text }
       - { name: thanks, label: "Сообщение после отправки", type: text }
       - { name: form_action, label: "Адрес отправки формы (заполним при подключении)", type: string }
+      - { name: modal_title, label: "Всплывающее окно: заголовок", type: text }
+      - { name: modal_placeholder, label: "Всплывающее окно: подсказка в поле телефона", type: string }
+      - { name: modal_button, label: "Всплывающее окно: текст кнопки", type: string }
 
   - name: blogpage
     label: "Страница статей"
@@ -161,15 +163,15 @@ content:
           - { name: label, label: "Название", type: string }
           - { name: url, label: "Ссылка", type: string }
       - name: colors
-        label: "Цвета сайта (формат #2557b8)"
+        label: "Цвета сайта (формат #3d4a26)"
         type: object
         fields:
           - { name: primary, label: "Основной (кнопки)", type: string }
           - { name: primary_dark, label: "Основной при наведении", type: string }
           - { name: primary_soft, label: "Светлый фон блоков", type: string }
-          - { name: accent, label: "Галочки", type: string }
+          - { name: accent, label: "Золото (кнопка в шапке, звёзды)", type: string }
           - { name: background, label: "Фон страницы", type: string }
-          - { name: footer, label: "Подвал", type: string }
+          - { name: footer, label: "Шапка и подвал", type: string }
 
   - name: styles
     label: "Дизайн (CSS, для продвинутых)"
